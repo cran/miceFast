@@ -1,3 +1,50 @@
+# miceFast 0.9.1
+
+## Bug fixes
+
+* PMM returned predicted values instead of observed values (C++): The `pmm` model returned predicted $\hat{y}$ for missing rows instead of the nearest observed $y$ values. Now it follows Little and Rubin (2002).
+* PMM with character/factor variables (R): `fill_NA_N()` with `model = "pmm"` and a character dependent variable failed because it attempted `as.numeric()` on non-numeric strings, producing all NAs.
+* Character dependent variable with lm models: `fill_NA()` and `fill_NA_N()` with `model = "lm_pred"`, `"lm_bayes"`, or `"lm_noise"` silently returned all NAs when the dependent variable was character with non-numeric labels (e.g., `"apple"`, `"banana"`).
+
+## Documentation
+
+* README: added sequential-chain MI examples (dplyr and data.table) showing how to impute multiple variables and pool with Rubin's rules.
+* Introduction vignette: added full imputation workflow with sequential ordering (impute variables whose predictors are complete first), FCS (chained equations) section with data.table example, and PMM note for the OOP interface.
+* MI vignette: expanded Rubin's rules derivations, added PMM MI example using the OOP interface, expanded "Important caveat" section with OOP and data.table FCS code snippets for non-monotone patterns.
+* Documented PMM as a proper MI method throughout vignettes and README.
+* Improved prose throughout vignettes and README.
+
+## Tests
+
+* Added 20 PMM-specific tests (`test-pmm.R`): observed-value returns, factor/character support, weighted PMM, grouped data.table, reproducibility, stochasticity.
+* Added 31 FCS tests (`test-fcs.R`): data.table, data.frame, and OOP FCS helpers; joint-missingness handling; MI+pool workflow; comparison with `mice` (pooled estimates and imputed means).
+* Added tests for character dependent variables with non-numeric labels across all models and data types.
+* Test suite expanded from 243 to 311 tests.
+
+# miceFast 0.9.0
+
+Kota Hattori, thank you for your feedback and for motivating me for this deep update.
+
+## New features
+
+* `pool()` function for combining results from multiply imputed datasets (Rubin's rules, Barnard-Rubin df adjustment). Works with `lm`, `glm`, and other models that support `coef()` and `vcov()`. Validated against `mice`.
+* `print` and `summary` methods for pooled results.
+
+## Bug fixes
+
+* fixed residual variance estimator in `lm_noise` and `lm_bayes` stochastic models: divisor changed from `n-p-1` to `n-p`, where `p` already counts the intercept column supplied by the user. The previous formula over-corrected by one degree of freedom.
+
+## Documentation and internals
+
+* new vignette on missing data mechanisms (MCAR/MAR/MNAR) and MI workflows.
+* refactored introduction vignette with `pool()` examples.
+* improved README with MI section and benchmark table.
+* test suite for `pool()`, including comparison against `mice::pool()`.
+* new weighted regression validation test against `lm.wfit()`.
+* refactored C++ source code for clarity.
+* fixed typos in error messages and documentation.
+* regenerated performance benchmarks on R 4.4.3, macOS M3 Pro.
+
 # miceFast 0.8.5
 
 * cran related update, `OMP_THREAD_LIMIT`.
