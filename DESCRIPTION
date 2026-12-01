@@ -1,6 +1,6 @@
 Package: miceFast
 Title: Fast Imputations Using 'Rcpp' and 'Armadillo'
-Version: 0.9.1
+Version: 0.9.2
 Authors@R: person("Maciej", "Nasinski", email = "nasinski.maciej@gmail.com", role = c("aut", "cre"))
 Description: 
   Fast imputations under the object-oriented programming paradigm. 	
@@ -22,8 +22,8 @@ RcppModules: miceFast, corrData
 NeedsCompilation: yes
 LazyData: true
 RoxygenNote: 7.3.3
-Packaged: 2026-02-26 15:12:24 UTC; maciejnasinski
+Packaged: 2026-12-01 08:31:43 UTC; maciejnasinski
 Author: Maciej Nasinski [aut, cre]
 Maintainer: Maciej Nasinski <nasinski.maciej@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-02-26 15:50:02 UTC
+Date/Publication: 2026-12-01 09:30:10 UTC

@@ -1,3 +1,8 @@
+# miceFast 0.9.2
+
+* Fixed a heap-use-after-free in the `miceFast` OOP interface (CRAN clang-ASAN check): the object now keeps the data, grouping, and weighting inputs alive while it reuses their memory without copying, so temporary inputs such as `mat + 0` are safe.
+* Update the Little test description in the missing data and imputation vignette.
+
 # miceFast 0.9.1
 
 ## Bug fixes
